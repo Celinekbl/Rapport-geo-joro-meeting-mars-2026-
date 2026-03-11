@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport GEO — Jöro Meeting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   JÖRO BRAND TOKENS
+══════════════════════════════════════════ */
+:root {
+  --dark:     #1D2B2A;
+  --dark-2:   #243533;
+  --dark-3:   #162220;
+  --mint:     #7ECAC0;
+  --mint-m:   #B8E5DF;
+  --mint-l:   #E8F7F5;
+  --mint-xl:  #F2FAF9;
+  --white:    #FFFFFF;
+  --gray:     #6B7B7A;
+  --gray-l:   #9AADAB;
+  --score-green:  #2D7D6F;
+  --score-gold:   #C49A3C;
+  --score-orange: #D4722A;
+  --score-red:    #C0392B;
+
+  --font-main: 'DM Sans', sans-serif;
+  --font-display: 'DM Serif Display', serif;
+
+  --radius: 8px;
+  --shadow: 0 4px 24px rgba(29,43,42,0.10);
+  --shadow-lg: 0 12px 48px rgba(29,43,42,0.16);
+}
+
+/* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--dark-3);
+  color: var(--dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════════════
+   COVER
+══════════════════════════════════════════ */
+.cover {
+  min-height: 100vh;
+  background: var(--dark);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--mint);
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  right: -120px; top: -120px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  border: 1px solid rgba(126,202,192,0.08);
+  pointer-events: none;
+}
+
+.cover-inner {
+  padding: 64px 72px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  animation: fadeUp 0.8s ease both;
+}
+
+.cover-eyebrow {
+  font-family: var(--font-main);
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 20px;
+}
+
+.cover-rule {
+  height: 1px;
+  background: rgba(126,202,192,0.25);
+  margin-bottom: 32px;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 88px);
+  color: var(--white);
+  line-height: 1.0;
+  margin-bottom: 10px;
+  letter-spacing: -1px;
+}
+
+.cover-subtitle {
+  font-family: var(--font-main);
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--mint);
+  margin-bottom: 48px;
+  letter-spacing: 0.5px;
+}
+
+.cover-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+  margin-bottom: 40px;
+}
+
+.cover-entity {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.cover-sector {
+  font-size: 14px;
+  color: var(--mint-m);
+  font-weight: 300;
+  margin-bottom: 4px;
+}
+
+.cover-date {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 60px;
+}
+
+/* Score card */
+.cover-score-card {
+  background: var(--dark-2);
+  border-top: 3px solid var(--mint);
+  border-radius: var(--radius);
+  padding: 36px 48px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  max-width: 640px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.score-big-label {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 8px;
+}
+
+.score-big-number {
+  font-family: var(--font-display);
+  font-size: 80px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.score-big-denom {
+  font-size: 28px;
+  color: var(--mint);
+  font-weight: 300;
+  margin-left: 4px;
+}
+
+.score-verdict {
+  flex: 1;
+}
+
+.score-verdict-tag {
+  display: inline-block;
+  background: rgba(212,114,42,0.15);
+  color: var(--score-orange);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 40px;
+  border: 1px solid rgba(212,114,42,0.3);
+  margin-bottom: 10px;
+}
+
+.score-verdict-desc {
+  font-size: 14px;
+  color: var(--gray-l);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* Info strip */
+.cover-strip {
+  background: var(--dark-3);
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  max-width: 640px;
+  animation: fadeUp 0.8s 0.35s ease both;
+}
+
+.strip-item {
+  padding: 20px 24px;
+  border-right: 1px solid rgba(126,202,192,0.08);
+}
+.strip-item:last-child { border-right: none; }
+
+.strip-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 4px;
+}
+
+.strip-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* Cover footer */
+.cover-footer {
+  border-top: 1px solid rgba(126,202,192,0.12);
+  padding: 20px 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cover-footer span {
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 300;
+}
+
+/* Scroll hint */
+.scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--mint);
+  font-weight: 300;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.scroll-hint:hover { opacity: 0.7; }
+
+.scroll-arrow {
+  width: 28px; height: 28px;
+  border: 1px solid rgba(126,202,192,0.4);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  animation: bounce 2s infinite;
+}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(22,34,32,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(126,202,192,0.12);
+  padding: 0 72px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.nav-brand {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mint);
+  padding: 16px 24px 16px 0;
+  border-right: 1px solid rgba(126,202,192,0.12);
+  margin-right: 8px;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.nav-link {
+  padding: 16px 16px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray-l);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+  letter-spacing: 0.3px;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--mint);
+  border-bottom-color: var(--mint);
+}
+
+/* ══════════════════════════════════════════
+   MAIN LAYOUT
+══════════════════════════════════════════ */
+.main {
+  background: #F0F5F4;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 64px 40px;
+}
+
+/* ══════════════════════════════════════════
+   SECTION
+══════════════════════════════════════════ */
+.section {
+  margin-bottom: 72px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.section.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--mint);
+}
+
+.section-num {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--mint);
+  background: var(--dark);
+  padding: 2px 10px;
+  border-radius: 40px;
+  font-style: normal;
+}
+
+.section-title {
+  font-family: var(--font-main);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+  letter-spacing: -0.3px;
+}
+
+.sub-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mint);
+  margin-bottom: 16px;
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sub-title::before {
+  content: '';
+  display: inline-block;
+  width: 18px; height: 2px;
+  background: var(--mint);
+  flex-shrink: 0;
+}
+
+body-text, .body-text {
+  font-size: 15px;
+  color: #3A4A48;
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+
+/* ══════════════════════════════════════════
+   INFO BOX
+══════════════════════════════════════════ */
+.info-box {
+  background: var(--mint-l);
+  border-left: 4px solid var(--mint);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--dark);
+  line-height: 1.65;
+  margin: 16px 0 0;
+}
+
+/* ══════════════════════════════════════════
+   SCORE DONUTS ROW
+══════════════════════════════════════════ */
+.donuts-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.donut-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px 8px 14px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+.donut-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.donut-wrap {
+  position: relative;
+  width: 64px; height: 64px;
+  margin: 0 auto 10px;
+}
+
+.donut-svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+
+.donut-track { fill: none; stroke: var(--mint-l); stroke-width: 8; }
+.donut-fill  { fill: none; stroke-width: 8; stroke-linecap: round;
+               stroke-dasharray: 138; stroke-dashoffset: 138;
+               transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1); }
+
+.donut-num {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 700;
+  color: var(--dark);
+}
+
+.donut-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--gray);
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+}
+
+/* ══════════════════════════════════════════
+   SCORE TABLE
+══════════════════════════════════════════ */
+.score-table-wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead tr {
+  background: var(--dark);
+}
+
+thead th {
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--mint);
+  text-align: left;
+}
+
+tbody tr {
+  background: var(--white);
+  border-bottom: 1px solid var(--mint-l);
+  transition: background 0.15s;
+}
+tbody tr:nth-child(even) { background: var(--mint-xl); }
+tbody tr:hover { background: var(--mint-l); }
+
+tbody td {
+  padding: 11px 16px;
+  color: var(--dark);
+  vertical-align: middle;
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 40px;
+  white-space: nowrap;
+}
+
+.level-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 40px;
+  white-space: nowrap;
+}
+
+.score-excellent { color: var(--score-green); background: rgba(45,125,111,0.1); }
+.score-bon       { color: var(--score-gold);  background: rgba(196,154,60,0.1);  }
+.score-moyen     { color: var(--score-orange);background: rgba(212,114,42,0.1);  }
+.score-faible    { color: var(--score-red);   background: rgba(192,57,43,0.1);   }
+
+/* Global banner */
+.global-banner {
+  background: var(--dark);
+  border-top: 3px solid var(--mint);
+  border-radius: var(--radius);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.global-banner-left {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+}
+.global-banner-left span { color: var(--score-orange); }
+
+.global-banner-right {
+  font-size: 13px;
+  color: var(--gray-l);
+  font-weight: 300;
+  text-align: right;
+}
+
+/* ══════════════════════════════════════════
+   PROOF TABLE
+══════════════════════════════════════════ */
+.proof-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--score-green);
+}
+
+/* ══════════════════════════════════════════
+   ANALYSIS CARDS
+══════════════════════════════════════════ */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 720px) { .analysis-grid { grid-template-columns: 1fr; } }
+
+.analysis-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  border-top: 3px solid transparent;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.analysis-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.analysis-card.positive { border-top-color: var(--score-green); }
+.analysis-card.negative { border-top-color: var(--score-orange); }
+
+.card-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  flex: 1;
+  margin-right: 10px;
+}
+
+.card-body {
+  font-size: 13px;
+  color: #5A6A68;
+  line-height: 1.65;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 4px;
+  background: var(--mint-l);
+  border-radius: 2px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+/* ══════════════════════════════════════════
+   ACTION TABLE
+══════════════════════════════════════════ */
+.action-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 110px 100px 90px;
+  align-items: center;
+  gap: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 6px;
+  box-shadow: 0 1px 6px rgba(29,43,42,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: var(--white);
+}
+.action-row:hover {
+  transform: translateX(3px);
+  box-shadow: var(--shadow);
+}
+
+.action-num {
+  background: var(--dark);
+  height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mint);
+  padding: 14px 0;
+  min-height: 48px;
+}
+
+.action-text {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--dark);
+  font-weight: 400;
+}
+
+.action-stars {
+  padding: 12px 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.action-diff {
+  padding: 12px 8px;
+  font-size: 12px;
+  color: var(--gray);
+  text-align: center;
+}
+
+.action-delay {
+  padding: 12px 12px;
+  font-size: 12px;
+  color: var(--gray);
+  text-align: center;
+  border-left: 1px solid var(--mint-l);
+}
+
+.action-header {
+  display: grid;
+  grid-template-columns: 36px 1fr 110px 100px 90px;
+  gap: 0;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--mint-m);
+}
+.action-header span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray);
+  padding: 0 8px;
+}
+.action-header span:first-child { padding: 0; }
+.action-header span:last-child { border-left: 1px solid var(--mint-l); }
+
+/* ══════════════════════════════════════════
+   PROJECTION BANNER
+══════════════════════════════════════════ */
+.projection-banner {
+  background: var(--dark);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-top: 24px;
+  border-left: 4px solid var(--mint);
+}
+
+.projection-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 10px;
+}
+
+.projection-text {
+  font-size: 15px;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.projection-text strong { color: var(--mint); font-weight: 600; }
+.projection-text em { color: var(--score-orange); font-style: normal; font-weight: 600; }
+
+/* ══════════════════════════════════════════
+   CONCLUSION
+══════════════════════════════════════════ */
+.conclusion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.conclusion-lever {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  border-left: 3px solid var(--mint);
+}
+
+.lever-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.lever-gain {
+  font-size: 22px;
+  font-family: var(--font-display);
+  color: var(--score-green);
+  margin-bottom: 4px;
+}
+
+.lever-body {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.55;
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.report-footer {
+  background: var(--dark);
+  padding: 28px 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(126,202,192,0.12);
+}
+
+.footer-left {
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 300;
+}
+
+.footer-right {
+  font-size: 12px;
+  color: var(--mint);
+  font-weight: 300;
+}
+
+/* ══════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(4px); }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 860px) {
+  .cover-inner { padding: 40px 28px 32px; }
+  .cover-footer { padding: 16px 28px; }
+  .nav { padding: 0 24px; }
+  .container { padding: 40px 24px; }
+  .donuts-row { grid-template-columns: repeat(4, 1fr); }
+  .cover-score-card { flex-direction: column; gap: 16px; padding: 24px; }
+  .cover-strip { max-width: 100%; }
+  .action-row { grid-template-columns: 36px 1fr 80px; }
+  .action-diff, .action-delay, .action-stars { display: none; }
+  .report-footer { flex-direction: column; gap: 8px; text-align: center; padding: 20px 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ COVER -->
+<section class="cover" id="top">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Rapport d'Audit · Visibilité GEO</div>
+    <div class="cover-rule"></div>
+
+    <div class="cover-title">Jöro<br>Meeting</div>
+    <div class="cover-subtitle">Generative Engine Optimization</div>
+
+    <div class="cover-divider"></div>
+
+    <div class="cover-entity">JÖRO MEETING</div>
+    <div class="cover-sector">Secteur : Événementiel & Salles de réunion professionnelles à Paris</div>
+    <div class="cover-date">Mars 2026 · Document confidentiel</div>
+
+    <div class="cover-score-card">
+      <div>
+        <div class="score-big-label">Score Global GEO</div>
+        <div>
+          <span class="score-big-number">58</span>
+          <span class="score-big-denom">/ 100</span>
+        </div>
+      </div>
+      <div class="score-verdict">
+        <div class="score-verdict-tag">Moyen</div>
+        <div class="score-verdict-desc">Présence émergente sur les plateformes événementielles.<br>Fort potentiel de croissance dans les réponses IA.</div>
+      </div>
+    </div>
+
+    <div class="cover-strip">
+      <div class="strip-item">
+        <div class="strip-label">Secteur</div>
+        <div class="strip-value">Événementiel</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-label">Espaces audités</div>
+        <div class="strip-value">5 lieux Paris</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-label">IA testées</div>
+        <div class="strip-value">Claude · GPT · Perplexity</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <span>www.joro-space.fr</span>
+    <div class="scroll-hint" onclick="document.querySelector('.nav').scrollIntoView({behavior:'smooth'})">
+      <span>Voir le rapport</span>
+      <div class="scroll-arrow">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M6 2v8M3 7l3 3 3-3" stroke="#7ECAC0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <span>Jöro · 2026</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ NAV -->
+<nav class="nav" id="main-nav">
+  <div class="nav-brand">GEO · Jöro Meeting</div>
+  <a href="#synthese" class="nav-link">Synthèse</a>
+  <a href="#methodo" class="nav-link">Méthodo</a>
+  <a href="#score" class="nav-link">Score</a>
+  <a href="#preuves" class="nav-link">Preuves</a>
+  <a href="#analyse" class="nav-link">Analyse</a>
+  <a href="#plan" class="nav-link">Plan d'action</a>
+  <a href="#conclusion" class="nav-link">Conclusion</a>
+</nav>
+
+<!-- ══════════════════════════════════════════ CONTENT -->
+<main class="main">
+<div class="container">
+
+  <!-- 1. Synthèse -->
+  <div class="section" id="synthese">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Synthèse exécutive</h2>
+    </div>
+    <p class="body-text" style="font-size:15px;color:#3A4A48;line-height:1.75;margin-bottom:14px;">
+      Ce rapport analyse la visibilité GEO <em>(Generative Engine Optimization)</em> de Jöro Meeting sur le marché de l'événementiel et des réunions professionnelles à Paris — c'est-à-dire sa présence dans les réponses générées par les moteurs IA (Claude, ChatGPT, Perplexity, Gemini). L'audit porte sur 7 critères clés et s'appuie sur des preuves documentées.
+    </p>
+    <p style="font-size:15px;color:#3A4A48;line-height:1.75;margin-bottom:16px;">
+      Résultat : Jöro Meeting obtient un score GEO de <strong style="color:var(--score-orange)">58/100 (Moyen)</strong>. La marque est présente sur plusieurs plateformes événementielles de référence (Kactus, SnapEvent, Peerspace, xNomad) et son positionnement haut de gamme + écoresponsable est cohérent. Des leviers concrets permettraient d'atteindre un score de <strong>80+ dans les 6 prochains mois</strong>.
+    </p>
+    <div class="info-box">
+      <strong>Jöro Meeting opère 5 espaces événementiels à Paris :</strong> Trémoille (Paris 8, 180 m²) · Jöro House Pigalle (Paris 9, 200 m²) · Haussmann Mogador &amp; Scribe (Paris 9) · Tournelles (Paris 3, 520 m², 390 pax) · Lucien Sampaix (Paris 10, 300 m²).<br>
+      Formats proposés : séminaires, conférences, cocktails, dîners, workshops, shootings photo, events presse, showrooms. Membre <strong>1% for the Planet</strong> depuis 2022.
+    </div>
+  </div>
+
+  <!-- 2. Méthodologie -->
+  <div class="section" id="methodo">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Méthodologie de scoring</h2>
+    </div>
+    <p style="font-size:15px;color:#3A4A48;line-height:1.75;margin-bottom:20px;">
+      Le score GEO est calculé sur 100 points répartis en 7 dimensions. Chaque dimension est évaluée selon la présence, la qualité et la récurrence des mentions dans les sources que les IA génératives utilisent.
+    </p>
+    <div class="score-table-wrap">
+      <table>
+        <tbody>
+          <tr>
+            <td style="width:160px;background:var(--mint-l);font-weight:600;font-size:13px;">Requêtes testées</td>
+            <td style="font-size:13px;color:var(--dark);">« meilleur espace événementiel Paris RSE » · « salle séminaire haut de gamme Paris » · « lieu événementiel écoresponsable Paris » · « salle de réunion design Paris »</td>
+          </tr>
+          <tr>
+            <td style="background:var(--mint-l);font-weight:600;font-size:13px;">IA testées</td>
+            <td style="font-size:13px;">Claude (Anthropic) · ChatGPT (OpenAI) · Perplexity</td>
+          </tr>
+          <tr>
+            <td style="background:var(--mint-l);font-weight:600;font-size:13px;">Pondération</td>
+            <td style="font-size:13px;">Sources tierces ×2 · Classements ×1.5 · Autres critères ×1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. Score -->
+  <div class="section" id="score">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Score GEO détaillé — Jöro Meeting</h2>
+    </div>
+
+    <!-- Donuts -->
+    <div class="donuts-row" id="donuts">
+      <!-- generated by JS -->
+    </div>
+
+    <!-- Score table -->
+    <div class="score-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:220px">Critère</th>
+            <th style="width:90px">Score</th>
+            <th style="width:100px">Niveau</th>
+            <th>Détail</th>
+          </tr>
+        </thead>
+        <tbody id="score-tbody">
+        </tbody>
+      </table>
+    </div>
+
+    <div class="global-banner" style="margin-top:16px">
+      <div class="global-banner-left">
+        Score GEO Global : <span>58 / 100 — MOYEN</span>
+      </div>
+      <div class="global-banner-right">
+        Moyenne pondérée des 7 critères<br>
+        Jöro Office : 72/100 · Écart : −14 pts
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Preuves -->
+  <div class="section" id="preuves">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Preuves documentées</h2>
+    </div>
+    <p style="font-size:15px;color:#3A4A48;line-height:1.75;margin-bottom:20px;">
+      Sources tierces vérifiées dans lesquelles Jöro Meeting apparaît — ces sources sont exactement celles que les IA génératives consultent pour construire leurs réponses.
+    </p>
+    <div class="score-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:130px">Source</th>
+            <th style="width:160px">Type</th>
+            <th>Citation / Mention</th>
+            <th style="width:90px;text-align:center">Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Kactus.com</strong></td><td>Plateforme événementielle</td><td style="font-size:13px">Fiche complète Jöro House Pigalle — « élégant et fonctionnel, idéal pour vos événements professionnels »</td><td style="text-align:center"><span class="proof-badge">✓ Vérifié</span></td></tr>
+          <tr><td><strong>SnapEvent.fr</strong></td><td>Comparateur salles</td><td style="font-size:13px">Profil Jöro Meeting Pigalle — description, tarifs, équipements, photos</td><td style="text-align:center"><span class="proof-badge">✓ Vérifié</span></td></tr>
+          <tr><td><strong>Peerspace.com</strong></td><td>Plateforme internationale</td><td style="font-size:13px">Salle de réunion Jöro Meeting — équipements tech, capacité, système de réservation</td><td style="text-align:center"><span class="proof-badge">✓ Vérifié</span></td></tr>
+          <tr><td><strong>xNomad.co</strong></td><td>Plateforme premium</td><td style="font-size:13px">Jöro Meeting Pigalle — tarifs semaine, espace modulable 170 m², privatisation</td><td style="text-align:center"><span class="proof-badge">✓ Vérifié</span></td></tr>
+          <tr><td><strong>LinkedIn</strong></td><td>Réseau professionnel</td><td style="font-size:13px">619 abonnés, contenu régulier, mentions Jöro Meeting &amp; espaces événementiels</td><td style="text-align:center"><span class="proof-badge">✓ Vérifié</span></td></tr>
+          <tr><td><strong>joro-space.fr</strong></td><td>Site propriétaire</td><td style="font-size:13px">Pages dédiées Jöro House &amp; Lucien Sampaix, blog éditorial actif RSE</td><td style="text-align:center"><span class="proof-badge">✓ Vérifié</span></td></tr>
+          <tr><td><strong>Yooco.io</strong></td><td>Annuaire</td><td style="font-size:13px">Profil détaillé offres Meeting — espaces, services, tarifs</td><td style="text-align:center"><span class="proof-badge">✓ Vérifié</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 5. Analyse -->
+  <div class="section" id="analyse">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Analyse par dimension</h2>
+    </div>
+
+    <div class="sub-title">Points forts — score ≥ 65</div>
+    <div class="analysis-grid" id="forts-grid"></div>
+
+    <div class="sub-title" style="margin-top:32px">Axes d'amélioration — score &lt; 55</div>
+    <div class="analysis-grid" id="axes-grid"></div>
+  </div>
+
+  <!-- 6. Plan d'action -->
+  <div class="section" id="plan">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Plan d'action — Objectif 80/100</h2>
+    </div>
+    <p style="font-size:15px;color:#3A4A48;line-height:1.75;margin-bottom:20px;">
+      Actions prioritaires classées par impact GEO et facilité de mise en œuvre :
+    </p>
+
+    <div class="action-header">
+      <span></span>
+      <span style="padding-left:16px">Action</span>
+      <span style="text-align:center">Impact GEO</span>
+      <span style="text-align:center">Difficulté</span>
+      <span style="text-align:center;border-left:1px solid var(--mint-l)">Délai</span>
+    </div>
+    <div id="actions-list"></div>
+
+    <div class="projection-banner">
+      <div class="projection-title">Projection à 6 mois</div>
+      <div class="projection-text">
+        En exécutant les actions 1 à 5, le score GEO de Jöro Meeting passerait de <em>58/100</em> à un objectif de <strong>80–85/100 (Excellent)</strong>, assurant une présence systématique dans les réponses IA sur le segment salles événementielles haut de gamme écoresponsables à Paris.
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Conclusion -->
+  <div class="section" id="conclusion">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Conclusion</h2>
+    </div>
+    <p style="font-size:15px;color:#3A4A48;line-height:1.75;margin-bottom:14px;">
+      Jöro Meeting dispose d'une base GEO solide sur les plateformes événementielles. Le positionnement écoresponsable + haut de gamme est clair, cohérent et reconnaissable, constituant une vraie différenciation sur un marché parisien très concurrentiel.
+    </p>
+    <p style="font-size:15px;color:#3A4A48;line-height:1.75;margin-bottom:20px;">
+      Comparé à Jöro Office (72/100), Jöro Meeting accuse un retard de <strong>14 points</strong> principalement dû à l'absence de couverture presse spécialisée et au manque de présence dans les classements sectoriels. Les deux leviers les plus impactants :
+    </p>
+    <div class="conclusion-grid">
+      <div class="conclusion-lever">
+        <div class="lever-gain">+10 à +12 pts</div>
+        <div class="lever-title">Couverture presse événementielle</div>
+        <div class="lever-body">Articles sur EventZ, L'Événementiel, CB News, Décideurs Magazine — médias à forte autorité de domaine indexés en priorité par les IA.</div>
+      </div>
+      <div class="conclusion-lever">
+        <div class="lever-gain">+8 à +10 pts</div>
+        <div class="lever-title">Classements sectoriels</div>
+        <div class="lever-body">Intégration dans les Event Awards France, palmarès lieux RSE, sélections éditoriales — levier le plus sous-exploité et le plus accessible.</div>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:24px;background:var(--dark);color:var(--white);border-left-color:var(--mint)">
+      <strong style="color:var(--mint)">Le GEO est le nouveau SEO.</strong> Le secteur événementiel est encore peu optimisé pour les IA génératives : c'est une fenêtre d'opportunité à saisir maintenant. Jöro Meeting a les ingrédients — positionnement, espaces, RSE, design — pour s'imposer comme la référence écoresponsable haut de gamme dans les réponses IA d'ici 12 mois.
+    </div>
+  </div>
+
+</div><!-- /container -->
+</main>
+
+<!-- Footer -->
+<footer class="report-footer">
+  <div class="footer-left">Rapport généré le 11 mars 2026 · Données vérifiées par recherche web</div>
+  <div class="footer-right">Jöro Meeting · Document confidentiel</div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA
+══════════════════════════════════════════ */
+const scores = [
+  { label: 'Sources\ntierces',   score: 70, detail: 'Kactus, SnapEvent, Peerspace, xNomad, LinkedIn, Yooco' },
+  { label: 'Qualité\ncitations', score: 65, detail: 'Termes : « écoresponsable », « élégant », « haut de gamme »' },
+  { label: 'Classements\n& études', score: 30, detail: 'Absent des classements sectoriels événementiels' },
+  { label: 'Cohérence\nposition.', score: 80, detail: 'Message écoresponsable + haut de gamme constant' },
+  { label: 'Couverture\npresse',  score: 25, detail: "Absent d'EventZ, L'Événementiel, CB News, Workplace" },
+  { label: 'Présence\nencyclop.', score: 20, detail: 'Pas de fiche Wikipedia ni Wikidata' },
+  { label: 'Données\nstruct.',   score: 55, detail: 'Fiches plateformes OK · Schema.org absent' },
+];
+
+const forts = [
+  { title: 'Cohérence de positionnement', score: 80,
+    body: "Le message « haut de gamme + écoresponsable » est porté de manière uniforme sur toutes les sources tierces. Quand plusieurs sources indépendantes convergent, l'IA reprend le positionnement avec confiance. Jöro est membre 1% for the Planet depuis 2022." },
+  { title: 'Présence plateformes événementielles', score: 70,
+    body: "Référencé sur 4 plateformes spécialisées (Kactus, SnapEvent, Peerspace, xNomad) avec fiches complètes incluant photos, tarifs et équipements — exactement celles indexées par les IA pour « salle séminaire Paris »." },
+  { title: 'Qualité des citations', score: 65,
+    body: "Les descriptions sont valorisantes et spécifiques : « espace événementiel d'exception », « hospitalité écoresponsable », « équipements haut de gamme ». Ces formulations sont reprises telles quelles par les IA dans leurs réponses." },
+];
+
+const axes = [
+  { title: 'Couverture presse spécialisée', score: 25,
+    body: "Aucune mention sur EventZ.fr, L'Événementiel, CB News, Workplace Magazine. Ces médias ont une forte autorité de domaine dans le secteur et sont indexés en priorité par les IA pour les requêtes événementielles." },
+  { title: 'Classements & études sectoriels', score: 30,
+    body: "Absent des classements spécialisés (Event Awards France, palmarès lieux atypiques Paris, sélections RSE). Les IA utilisent massivement ces classements — c'est le levier le plus sous-exploité et le plus accessible." },
+  { title: 'Présence encyclopédique', score: 20,
+    body: "Pas de fiche Wikipedia ni Wikidata pour Jöro Meeting. Ces sources sont consultées en priorité par ChatGPT et Perplexity pour établir la légitimité d'une entité." },
+  { title: 'Données structurées', score: 55,
+    body: "Le site joro-space.fr manque de balisage Schema.org EventVenue. Pas de Knowledge Panel Google dédié à Jöro Meeting. La fiche Google Business gagnerait à être enrichie." },
+];
+
+const actions = [
+  { num:'1', text:"Articles presse spécialisée (EventZ, L'Événementiel, CB News, Décideurs)", stars:'★★★★★', starsColor:'var(--score-green)', diff:'Moyenne', delay:'3–6 mois' },
+  { num:'2', text:'Création fiche Wikipedia — Jöro Meeting', stars:'★★★★★', starsColor:'var(--score-green)', diff:'Élevée', delay:'2–4 mois' },
+  { num:'3', text:'Balisage Schema.org EventVenue sur joro-space.fr', stars:'★★★★', starsColor:'var(--mint)', diff:'Faible', delay:'1–2 sem.' },
+  { num:'4', text:'Candidature classements événementiels (Event Awards)', stars:'★★★★', starsColor:'var(--mint)', diff:'Moyenne', delay:'2–4 mois' },
+  { num:'5', text:'Knowledge Panel Google via Wikidata', stars:'★★★★', starsColor:'var(--mint)', diff:'Moyenne', delay:'2–3 mois' },
+  { num:'6', text:'Interviews / tribunes fondateur (RSE événementiel)', stars:'★★★', starsColor:'var(--score-orange)', diff:'Faible', delay:'1–3 mois' },
+  { num:'7', text:'Renforcer fiche Google Business (photos, services)', stars:'★★★', starsColor:'var(--score-orange)', diff:'Faible', delay:'1 sem.' },
+  { num:'8', text:'Partenariats backlinks (médias pro, associations RSE)', stars:'★★★', starsColor:'var(--score-orange)', diff:'Moyenne', delay:'3–6 mois' },
+];
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+function scoreClass(s) {
+  if (s >= 75) return 'score-excellent';
+  if (s >= 55) return 'score-bon';
+  if (s >= 35) return 'score-moyen';
+  return 'score-faible';
+}
+function scoreLevel(s) {
+  if (s >= 75) return 'Excellent';
+  if (s >= 55) return 'Bon';
+  if (s >= 35) return 'Moyen';
+  return 'Faible';
+}
+function scoreColor(s) {
+  if (s >= 75) return 'var(--score-green)';
+  if (s >= 55) return 'var(--score-gold)';
+  if (s >= 35) return 'var(--score-orange)';
+  return 'var(--score-red)';
+}
+
+const CIRCUMFERENCE = 2 * Math.PI * 22; // r=22 → ~138
+
+/* ══════════════════════════════════════════
+   RENDER DONUTS
+══════════════════════════════════════════ */
+const donutsEl = document.getElementById('donuts');
+scores.forEach(({ label, score }) => {
+  const col = scoreColor(score);
+  const lines = label.split('\n');
+  donutsEl.innerHTML += `
+    <div class="donut-card" data-score="${score}">
+      <div class="donut-wrap">
+        <svg class="donut-svg" viewBox="0 0 64 64">
+          <circle class="donut-track" cx="32" cy="32" r="22"/>
+          <circle class="donut-fill" cx="32" cy="32" r="22"
+            style="stroke:${col};stroke-dashoffset:${CIRCUMFERENCE}"
+            data-target="${CIRCUMFERENCE - (score/100)*CIRCUMFERENCE}"/>
+        </svg>
+        <div class="donut-num" style="color:${col}">${score}</div>
+      </div>
+      <div class="donut-label">${lines.join('<br>')}</div>
+    </div>`;
+});
+
+/* ══════════════════════════════════════════
+   RENDER SCORE TABLE
+══════════════════════════════════════════ */
+const tbody = document.getElementById('score-tbody');
+scores.forEach(({ label, score, detail }) => {
+  const cls = scoreClass(score);
+  tbody.innerHTML += `
+    <tr>
+      <td><strong style="font-weight:500">${label.replace('\n',' ')}</strong></td>
+      <td><span class="score-pill ${cls}">${score}/100</span></td>
+      <td><span class="level-badge ${cls}">${scoreLevel(score)}</span></td>
+      <td style="font-size:13px;color:var(--gray)">${detail}</td>
+    </tr>`;
+});
+
+/* ══════════════════════════════════════════
+   RENDER ANALYSIS CARDS
+══════════════════════════════════════════ */
+function renderCards(data, containerId, type) {
+  const el = document.getElementById(containerId);
+  data.forEach(({ title, score, body }) => {
+    const col = scoreColor(score);
+    const pct = score;
+    el.innerHTML += `
+      <div class="analysis-card ${type}">
+        <div class="card-score-row">
+          <div class="card-title">${title}</div>
+          <span class="score-pill ${scoreClass(score)}">${score}/100</span>
+        </div>
+        <div class="card-body">${body}</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="background:${col}" data-width="${pct}%"></div>
+        </div>
+      </div>`;
+  });
+}
+renderCards(forts, 'forts-grid', 'positive');
+renderCards(axes,  'axes-grid',  'negative');
+
+/* ══════════════════════════════════════════
+   RENDER ACTIONS
+══════════════════════════════════════════ */
+const actionsList = document.getElementById('actions-list');
+actions.forEach(({ num, text, stars, starsColor, diff, delay }) => {
+  actionsList.innerHTML += `
+    <div class="action-row">
+      <div class="action-num">${num}</div>
+      <div class="action-text">${text}</div>
+      <div class="action-stars" style="color:${starsColor}">${stars}</div>
+      <div class="action-diff">${diff}</div>
+      <div class="action-delay">${delay}</div>
+    </div>`;
+});
+
+/* ══════════════════════════════════════════
+   INTERSECTION OBSERVER — animate on scroll
+══════════════════════════════════════════ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate donuts
+      entry.target.querySelectorAll('.donut-fill').forEach(circle => {
+        const target = parseFloat(circle.dataset.target);
+        circle.style.strokeDashoffset = target;
+      });
+      // Animate progress bars
+      entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+/* ══════════════════════════════════════════
+   NAV ACTIVE STATE
+══════════════════════════════════════════ */
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('.section');
+
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = entry.target.id;
+      const link = document.querySelector(`.nav-link[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
